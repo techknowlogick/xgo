@@ -1,5 +1,11 @@
 #!/usr/bin/env bats
 
+@test "version does not require a package or container runtime" {
+  run go run . -version
+  [ "$status" -eq 0 ]
+  [[ "$output" == "xgo "?* ]]
+}
+
 @test "embedded c" {
   export GO111MODULE=auto
   run go run . --image="${IMAGEID}" ./tests/embedded_c
