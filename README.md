@@ -102,6 +102,7 @@ xgo supports the following command-line flags:
 
 | Flag | Description | Default |
 |------|-------------|---------|
+| `-version` | Print the installed xgo module version and exit without starting a container | `false` |
 | `-go` | Go release to use for cross compilation | `latest` |
 | `-out` | Prefix to use for output naming | Package name |
 | `-dest` | Destination folder to put binaries in (created if missing) | Current directory |

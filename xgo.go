@@ -21,6 +21,7 @@ import (
 	"os/user"
 	"path/filepath"
 	"regexp"
+	"runtime/debug"
 	"strconv"
 	"strings"
 )
@@ -48,6 +49,7 @@ var (
 
 // Command line arguments to fine tune the compilation
 var (
+	showVersion = flag.Bool("version", false, "Print the xgo version and exit")
 	goVersion   = flag.String("go", "latest", "Go release to use for cross compilation")
 	srcPackage  = flag.String("pkg", "", "Sub-package to build if not root import")
 	srcRemote   = flag.String("remote", "", "Version control remote repository to build")
@@ -146,6 +148,14 @@ func prepareOutputFolder(dest string) (string, error) {
 func main() {
 	// Retrieve the CLI flags and the execution environment
 	flag.Parse()
+	if *showVersion {
+		version := "(devel)"
+		if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
+			version = info.Main.Version
+		}
+		fmt.Println("xgo", version)
+		return
+	}
 
 	// Cancel all container operations on Ctrl-C (SIGINT/SIGTERM).
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
